@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamera → JPG Kod</title>
+
+<style>
+  body { text-align:center; font-family:Arial; padding:25px; }
+  video, canvas { width:100%; max-width:360px; border-radius:12px; margin-bottom:15px; }
+  button { padding:12px 20px; font-size:18px; border:none; border-radius:10px; background:#009900; color:white; cursor:pointer; margin-bottom:15px; }
+  textarea { width:100%; max-width:360px; height:150px; margin-top:15px; }
+</style>
+
+</head>
+<body>
+
+<h2>Şəkil Çək və JPG Kod Al</h2>
+
+<video id="video" autoplay playsinline></video>
+<canvas id="canvas" style="display:none;"></canvas>
+
+<button id="takePhoto">Misli.az</button>
+
+<h3>Base64 JPG Kodu:</h3>
+<textarea id="jpgCode" readonly></textarea>
+
+<script>
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const takePhoto = document.getElementById("takePhoto");
+const jpgCode = document.getElementById("jpgCode");
+
+// 1) Ön kameranı aç
+navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
+.then(stream => video.srcObject = stream)
+.catch(err
